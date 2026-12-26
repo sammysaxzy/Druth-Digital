@@ -18,7 +18,13 @@ function createApp({ staticDir, subscribePage }) {
     .filter(Boolean);
 
   app.use(helmet({
-    crossOriginResourcePolicy: false
+    crossOriginResourcePolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        // Allow the embedded Google Form on get-connected.html.
+        "frame-src": ["'self'", "https://docs.google.com"]
+      }
+    }
   }));
   app.use(cors({
     origin(origin, callback) {

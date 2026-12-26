@@ -27,30 +27,31 @@ function normalizeCategoryLabel(category) {
   return String(category || "").toLowerCase() === "sme" ? "SME" : "Residential";
 }
 
-function createPlanCard(plan, category) {
+function getSpeedNumber(plan) {
+  const match = String(plan.speed).match(/\d+/);
+  return match ? match[0] : plan.speed;
+}
+
+function createPlanCard(plan, category, isTop = false) {
   const totalCost = getTotalCost(plan);
 
   return `
-    <article class="plan-card" data-reveal>
-      <div class="plan-meta">
-        <span><i class="fa-solid fa-layer-group"></i> ${category}</span>
-        <span><i class="fa-solid fa-wifi"></i> ${plan.speed}</span>
-      </div>
+    <article class="plan-card${isTop ? " plan-card--top" : ""}">
+      <span class="plan-category">${category}</span>
       <h3 class="plan-title">${plan.name}</h3>
-      <p class="plan-copy">Clear monthly subscription pricing, separate installation fees, and dependable unlimited connectivity.</p>
+      <div class="plan-speed"><b>${getSpeedNumber(plan)}</b><span>Mbps max speed</span></div>
       <div class="plan-price">
         <strong>${formatCurrency(plan.monthly)}</strong>
-        <span>/ monthly subscription</span>
+        <span>/ month</span>
       </div>
-      <ul class="plan-feature-list broadband-feature-list">
-        <li><i class="fa-solid fa-check"></i> Monthly subscription: ${formatCurrency(plan.monthly)}</li>
-        <li><i class="fa-solid fa-check"></i> Standard installation: ${formatCurrency(plan.installation)}</li>
-        <li><i class="fa-solid fa-check"></i> Speed: ${plan.speed}</li>
-        <li><i class="fa-solid fa-check"></i> Data: ${plan.data}</li>
-        <li><i class="fa-solid fa-check"></i> Devices: ${plan.devices}</li>
+      <ul class="check-list">
+        <li><i class="fa-solid fa-check"></i> ${plan.data}</li>
+        <li><i class="fa-solid fa-check"></i> Ideal for ${plan.devices}</li>
+        <li><i class="fa-solid fa-check"></i> ${formatCurrency(plan.installation)} one-time installation</li>
+        <li><i class="fa-solid fa-check"></i> 24/7 WhatsApp support</li>
       </ul>
       <div class="plan-total">
-        <span>First payment at standard rate</span>
+        <span>First payment</span>
         <strong>${formatCurrency(totalCost)}</strong>
       </div>
       <button
@@ -105,9 +106,31 @@ function renderPlanPanels() {
     .map(([key, category]) => `
       <div class="plan-panel${key === "residential" ? " is-active" : ""}" id="${key}" role="tabpanel" aria-labelledby="tab-btn-${key}">
         <div class="plans-grid">
-          ${category.plans.map((plan) => createPlanCard(plan, category.label)).join("")}
+          ${category.plans.map((plan, index) => createPlanCard(plan, category.label, index === category.plans.length - 1)).join("")}
         </div>
       </div>
+    `)
+    .join("");
+}
+
+function renderCompareTable() {
+  const body = document.querySelector("#plan-compare tbody");
+  if (!body) {
+    return;
+  }
+
+  body.innerHTML = Object.values(broadbandPlans)
+    .map((category) => `
+      <tr class="group-row"><td colspan="5">${category.label}</td></tr>
+      ${category.plans.map((plan) => `
+        <tr>
+          <td>${plan.name}</td>
+          <td>${plan.speed}</td>
+          <td>${plan.devices}</td>
+          <td>${formatCurrency(plan.monthly)}</td>
+          <td>${formatCurrency(plan.installation)}</td>
+        </tr>
+      `).join("")}
     `)
     .join("");
 }
@@ -331,6 +354,14 @@ function attachModalHandlers() {
 
 renderSummaryCards();
 renderPlanPanels();
+renderCompareTable();
+
+// Panels are rendered after script.js has run, so honour #sme / #residential here.
+const initialTab = window.location.hash.replace("#", "");
+if (initialTab && broadbandPlans[initialTab]) {
+  ui.activatePlanTab?.(initialTab, false);
+  document.getElementById("plans")?.scrollIntoView({ block: "start" });
+}
 attachSelectionHandlers();
 attachModalHandlers();
 triggerRevealRefresh();

@@ -1,5 +1,6 @@
 const root = document.documentElement;
 const body = document.body;
+root.classList.add("js");
 const header = document.querySelector(".header");
 const navToggle = document.getElementById("nav-toggle");
 const navMenu = document.getElementById("nav-menu");
@@ -192,6 +193,12 @@ function initSmoothAnchors() {
             });
             history.replaceState(null, "", href);
         });
+    });
+}
+
+function initYear() {
+    document.querySelectorAll("[data-year]").forEach((node) => {
+        node.textContent = String(new Date().getFullYear());
     });
 }
 
@@ -439,8 +446,8 @@ initLoader();
 initNav();
 initPlanTabs();
 initSmoothAnchors();
-initPageTransitions();
 revealElements();
+initYear();
 syncWhatsAppLinks();
 initWhatsAppChat();
 initCoverage();

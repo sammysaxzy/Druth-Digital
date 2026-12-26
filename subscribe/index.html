@@ -5,153 +5,176 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subscribe | Druth Broadband</title>
     <meta name="description" content="Complete your Druth broadband subscription request with your selected residential or SME plan.">
-    <meta name="theme-color" content="#09162b">
+    <meta name="theme-color" content="#ffffff">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/png" href="../images/site-logo-transparent.png">
-    <noscript><style>.page-loader{display:none !important;}.site-shell{opacity:1 !important;transform:none !important;}</style></noscript>
 </head>
-<body class="page-contact">
-    <div class="page-loader" aria-hidden="true"></div>
-    <div class="site-shell">
-        <header class="header">
-            <nav class="navbar" aria-label="Primary navigation">
-                <div class="nav-container">
-                    <a class="brand" href="../index.html" aria-label="Druth home">
-                        <img class="brand-logo" src="../images/site-logo-transparent.png" alt="Druth logo" width="500" height="500">
-                    </a>
-                    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
-                        <span class="bar"></span>
-                        <span class="bar"></span>
-                        <span class="bar"></span>
-                    </button>
-                    <div class="nav-menu" id="nav-menu">
-                        <ul class="nav-list">
-                            <li><a class="nav-link" href="../index.html">Home</a></li>
-                            <li><a class="nav-link active" href="../services.html">Plans</a></li>
-                            <li><a class="nav-link" href="../about.html">About</a></li>
-                            <li><a class="nav-link" href="../blog.html">Blog</a></li>
-                            <li><a class="nav-link" href="../contact.html">Contact</a></li>
-                        </ul>
-                        <div class="nav-actions">
-                            <a class="btn-primary btn-header" href="../services.html">Browse Plans</a>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </header>
+<body class="page-subscribe">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <main>
-            <section class="page-hero">
-                <div class="container page-hero-layout">
-                    <div class="page-hero-copy" data-reveal="left">
-                        <span class="eyebrow">Subscribe</span>
-                        <h1 class="section-title">Confirm your broadband request</h1>
-                        <p>Complete the short form below and Druth will receive your selected plan together with your contact details for follow-up.</p>
-                        <div class="hero-actions page-actions">
-                            <a class="btn-primary" href="#subscribe-form-card">Complete Form</a>
-                            <a class="btn-secondary" href="../services.html">Choose Another Plan</a>
-                        </div>
-                    </div>
-                    <aside class="page-hero-panel glass-card" data-reveal="right">
-                        <div class="status-chip">
-                            <i class="fa-solid fa-envelope-circle-check"></i>
-                            Request details go straight to Druth
-                        </div>
-                        <h2 class="hero-card-title">Your selected plan stays attached to the request</h2>
-                        <p class="hero-card-copy">Your selected plan stays attached so the Druth team can review your request and reach out with the next steps.</p>
-                        <div class="contact-card broadband-plan-summary" id="selected-plan-summary">
-                            <strong>Loading selected plan...</strong>
-                            <p>Please wait while the page loads your chosen package.</p>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
-            <section class="section" id="subscribe-form-card">
-                <div class="container contact-layout">
-                    <div class="form-card glass-card" data-reveal="left">
-                        <div class="section-heading" style="margin-bottom:1.8rem;">
-                            <span class="eyebrow">Broadband Request</span>
-                            <h2 class="section-title" style="font-size:clamp(2rem,3vw,2.8rem);">Submit your details</h2>
-                            <p class="section-copy">All required fields are marked by validation, and your selected plan is locked in as read-only.</p>
-                        </div>
-                        <form class="form-shell" id="subscribe-form" action="/api/subscribe" method="POST" novalidate>
-                            <input type="text" name="company" id="subscribe-company" class="plan-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="subscribe-name">Full Name</label>
-                                    <input class="input-field" type="text" id="subscribe-name" name="name" placeholder="Your full name" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="subscribe-email">Email</label>
-                                    <input class="input-field" type="email" id="subscribe-email" name="email" placeholder="you@example.com" required>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="subscribe-phone">Phone</label>
-                                    <input class="input-field" type="tel" id="subscribe-phone" name="phone" placeholder="+234 800 000 0000" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="subscribe-address">Address</label>
-                                    <input class="input-field" type="text" id="subscribe-address" name="address" placeholder="Installation address" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="subscribe-plan">Selected Plan</label>
-                                <input class="input-field" type="text" id="subscribe-plan" name="plan" readonly>
-                            </div>
-                            <div class="form-group">
-                                <label for="subscribe-notes">Notes</label>
-                                <textarea class="textarea-field" id="subscribe-notes" name="notes" placeholder="Any extra notes for the Druth team (optional)"></textarea>
-                            </div>
-                            <button class="btn-primary" type="submit">Submit Request</button>
-                        </form>
-                    </div>
-
-                    <div class="contact-stack">
-                        <div class="glass-card" style="padding:1.6rem;" data-reveal="right">
-                            <h3 class="card-title" style="margin-top:0;">What happens next</h3>
-                            <ul class="timeline-list">
-                                <li><i class="fa-solid fa-check"></i> Druth receives your full subscription details directly.</li>
-                                <li><i class="fa-solid fa-check"></i> Your selected plan stays attached to the request.</li>
-                                <li><i class="fa-solid fa-check"></i> The team follows up using the phone and email you shared.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="footer">
+    <header class="header">
+        <div class="topbar">
             <div class="container">
-                <div class="footer-panel glass-card">
-                    <div class="footer-grid">
-                        <div class="footer-brand">
-                            <a class="brand brand-footer" href="../index.html" aria-label="Druth home">
-                                <img class="brand-logo" src="../images/site-logo-transparent.png" alt="Druth logo" width="500" height="500">
-                            </a>
-                            <span class="brand-tag brand-tagline">Powering your connection</span>
-                            <p>Reliable broadband guidance and subscription support for homes and growing businesses.</p>
-                        </div>
-                    </div>
-                    <div class="footer-bottom">
-                        <span>&copy; 2026 Druth. All rights reserved.</span>
-                        <div class="footer-bottom-links">
-                            <a href="../services.html">Plans</a>
-                            <a href="../contact.html">Contact</a>
-                            <a href="mailto:druthdigital@gmail.com">druthdigital@gmail.com</a>
-                        </div>
+                <span>Unlimited home and business broadband. <a href="../index.html#coverage">Check coverage in your area</a></span>
+                <div class="topbar-links">
+                    <a href="tel:+2349065197058"><i class="fa-solid fa-phone"></i>+234 906 519 7058</a>
+                    <a href="mailto:druthdigital@gmail.com"><i class="fa-solid fa-envelope"></i>druthdigital@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar" aria-label="Primary navigation">
+            <div class="nav-container">
+                <a class="brand" href="../index.html" aria-label="Druth home">
+                    <img class="brand-logo" src="../images/druth-logo.png" alt="Druth — Powering Your Connection" width="1774" height="887">
+                </a>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li><a class="nav-link" href="../index.html">Home</a></li>
+                        <li><a class="nav-link active" href="../services.html">Plans</a></li>
+                        <li><a class="nav-link" href="../index.html#coverage">Coverage</a></li>
+                        <li><a class="nav-link" href="../about.html">About</a></li>
+                        <li><a class="nav-link" href="../blog.html">Blog</a></li>
+                        <li><a class="nav-link" href="../contact.html">Contact</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a class="btn-primary btn-sm" href="../get-connected.html">Get Connected <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
-        </footer>
-        <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
-    </div>
+        </nav>
+    </header>
+
+    
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <div class="crumbs"><a href="../index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="../services.html">Plans</a><i class="fa-solid fa-chevron-right"></i><span>Subscribe</span></div>
+                <h1>Confirm your broadband request</h1>
+                <p>Complete the short form below and Druth will receive your selected plan together with your contact details for follow-up.</p>
+            </div>
+        </section>
+
+        <section class="section" id="subscribe-form-card">
+            <div class="container contact-layout">
+                <div class="form-card" data-reveal>
+                    <span class="eyebrow">Broadband request</span>
+                    <h2 style="margin-top:0.8rem;">Your details</h2>
+                    <p>Your selected plan is attached automatically.</p>
+                    <form class="form-shell" id="subscribe-form" action="/api/subscribe" method="POST" novalidate>
+                        <input type="text" name="company" id="subscribe-company" class="plan-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subscribe-name">Full name</label>
+                                <input class="input-field" type="text" id="subscribe-name" name="name" placeholder="Your full name" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subscribe-email">Email</label>
+                                <input class="input-field" type="email" id="subscribe-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subscribe-phone">Phone</label>
+                                <input class="input-field" type="tel" id="subscribe-phone" name="phone" placeholder="+234 800 000 0000" autocomplete="tel" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subscribe-address">Installation address</label>
+                                <input class="input-field" type="text" id="subscribe-address" name="address" placeholder="Street, estate, or landmark" autocomplete="street-address" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subscribe-plan">Selected plan</label>
+                            <input class="input-field" type="text" id="subscribe-plan" name="plan" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="subscribe-notes">Notes <span class="field-help">(optional)</span></label>
+                            <textarea class="textarea-field" id="subscribe-notes" name="notes" placeholder="Preferred installation date or access instructions"></textarea>
+                        </div>
+                        <div><button class="btn-primary" type="submit">Submit request</button></div>
+                    </form>
+                </div>
+
+                <aside class="side-stack">
+                    <div class="side-card" data-reveal>
+                        <h3>Your plan</h3>
+                        <div class="plan-modal__summary" id="selected-plan-summary" style="margin-bottom:0;">
+                            <strong>Loading selected plan...</strong>
+                            <p>Please wait while the page loads your chosen package.</p>
+                        </div>
+                        <p style="margin-top:1rem;"><a class="text-link" href="../services.html">Choose a different plan <i class="fa-solid fa-arrow-right"></i></a></p>
+                    </div>
+                    <div class="side-card side-card--dark" data-reveal>
+                        <h3>What happens next</h3>
+                        <ol class="timeline">
+                            <li><strong>We receive your request</strong>Your details and plan go straight to the Druth team.</li>
+                            <li><strong>We call you</strong>We confirm coverage, payment, and a convenient installation date.</li>
+                            <li><strong>You get connected</strong>Our technicians install and activate your service.</li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="../index.html" aria-label="Druth home"><img class="brand-logo" src="../images/druth-logo.png" alt="Druth" width="1774" height="887"></a>
+                    <p>Fast, unlimited broadband for homes and businesses — backed by people who care about keeping you connected.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/profile.php?id=61584218378882" target="_blank" rel="noopener noreferrer" aria-label="Druth on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/druth.ng/" target="_blank" rel="noopener noreferrer" aria-label="Druth on Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/2349065197058" data-whatsapp-link aria-label="Chat with Druth on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="mailto:druthdigital@gmail.com" aria-label="Email Druth"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Plans</h4>
+                    <ul class="footer-links">
+                        <li><a href="../services.html#residential">Home Broadband</a></li>
+                        <li><a href="../services.html#sme">Business Broadband</a></li>
+                        <li><a href="../contact.html?plan=Dedicated%20Internet%20Request">Dedicated Internet</a></li>
+                        <li><a href="../index.html#coverage">Coverage Areas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../blog.html">Blog</a></li>
+                        <li><a href="../get-connected.html">Get Connected</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get In Touch</h4>
+                    <ul class="footer-links footer-contact">
+                        <li><i class="fa-solid fa-phone"></i><a href="tel:+2349065197058">+234 906 519 7058</a></li>
+                        <li><i class="fa-solid fa-envelope"></i><a href="mailto:druthdigital@gmail.com">druthdigital@gmail.com</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/2349065197058" data-whatsapp-link>WhatsApp Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; <span data-year>2026</span> Druth Digital Solution Limited. All rights reserved.</span>
+                <div class="footer-bottom-links">
+                    <a href="../Privacy-Policy.html">Privacy Policy</a>
+                    <a href="../terms-of-service.html">Terms of Service</a>
+                    <a href="../cookie-policy.html">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
     <script src="../js/script.js"></script>
     <script src="../js/subscribe.js"></script>
